@@ -1,145 +1,99 @@
-import { useEffect, useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { useParams, Link } from 'react-router-dom';
-import { FaMapMarkerAlt, FaBed, FaBath, FaSpinner, FaArrowLeft, FaCamera } from 'react-icons/fa';
+import { matchesCategory, getCategoryLabel } from '../Utils/propertyCategoryMatcher.js';
 
 export default function CategoryView() {
   const { categoryName } = useParams();
   const [listings, setListings] = useState([]);
   const [loading, setLoading] = useState(true);
 
-  const categoryTitles = {
-    apartment: 'Flats & Apartments',
-    duplex: 'Duplexes & Mansions',
-    studio: 'Self Contain & Studios',
-    shortlet: 'Shortlets & Serviced Apartments',
-    commercial: 'Commercial Spaces & Offices',
-    land: 'Land & Serviced Plots',
-  };
-
-  const title = categoryTitles[categoryName] || categoryName.toUpperCase();
+  const displayTitle = getCategoryLabel(categoryName);
 
   useEffect(() => {
-    const fetchCategoryListings = async () => {
+    const fetchFilteredListings = async () => {
       setLoading(true);
       try {
-        const res = await fetch(`/api/listing/get?category=${categoryName}&limit=100`);
+        const res = await fetch('/api/listing/get?limit=200');
         const data = await res.json();
+        const allListings = Array.isArray(data) ? data : data.listings || [];
 
-        const listingArray = Array.isArray(data) ? data : data.listings || data.data || [];
-        setListings(listingArray);
-        setLoading(false);
+        const filtered = allListings.filter((item) =>
+          matchesCategory(item, categoryName)
+        );
+
+        setListings(filtered);
       } catch (err) {
-        console.error('Category fetch error:', err);
+        console.error('Error loading category listings:', err);
         setListings([]);
+      } finally {
         setLoading(false);
       }
     };
 
-    fetchCategoryListings();
+    fetchFilteredListings();
   }, [categoryName]);
 
   return (
-    <main className="min-h-screen bg-slate-50/80 py-10 px-4 sm:px-8 font-sans">
-      <div className="max-w-7xl mx-auto">
-        {/* BACK BUTTON */}
+    <div className="max-w-7xl mx-auto p-6">
+      <div className="mb-6">
         <Link
           to="/property-types"
-          className="inline-flex items-center gap-2 text-xs font-bold text-slate-600 hover:text-emerald-600 bg-white px-5 py-2.5 rounded-full shadow-sm hover:shadow transition-all mb-8"
+          className="text-sm font-semibold text-[#13865D] hover:underline"
         >
-          <FaArrowLeft /> Back to All Categories
+          ← Back to Property Types
         </Link>
+        <h1 className="text-2xl sm:text-3xl font-extrabold text-[#102A43] mt-2">
+          {displayTitle}
+        </h1>
+        <p className="text-sm text-slate-500 mt-1">
+          {loading
+            ? 'Loading...'
+            : `${listings.length} ${listings.length === 1 ? 'Property' : 'Properties'} found`}
+        </p>
+      </div>
 
-        {/* ELEGANT & MINIMAL HEADER (NO GREEN BOX, NO BORDERS) */}
-        <div className="mb-10 text-left">
-          <h1 className="text-3xl sm:text-5xl font-black text-slate-900 tracking-tight">
-            {title}
-          </h1>
-          <p className="text-slate-500 text-sm sm:text-base italic font-light mt-2 max-w-2xl">
-            Explore active verified properties under <span className="font-semibold text-emerald-700 font-sans not-italic">{title}</span> across Lagos.
+      {!loading && listings.length === 0 ? (
+        <div className="rounded-2xl bg-white p-10 text-center border border-slate-200">
+          <p className="text-base font-semibold text-[#102A43]">
+            No properties listed under "{displayTitle}" yet.
+          </p>
+          <p className="text-sm text-slate-500 mt-1">
+            Only listings matching this property type in their description or details appear here.
           </p>
         </div>
-
-        {/* BORDERLESS LISTINGS SHOWCASE */}
-        {loading ? (
-          <div className="flex flex-col items-center justify-center my-20 gap-3 text-slate-500">
-            <FaSpinner className="animate-spin text-3xl text-emerald-600" />
-            <p className="font-semibold text-xs">Fetching properties...</p>
-          </div>
-        ) : listings.length === 0 ? (
-          <div className="bg-white rounded-3xl p-12 text-center my-8 max-w-md mx-auto shadow-sm">
-            <p className="text-xl font-bold text-slate-800">No listings found in {title} 📍</p>
-            <p className="text-xs text-slate-500 mt-2 font-normal">
-              There are currently no active properties in this category yet. Check back soon!
-            </p>
-          </div>
-        ) : (
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
-            {listings.map((item) => {
-              const imgs = item.imageUrls || item.images || [];
-              const primaryImg = imgs[0] || '';
-              const priceVal = Number(item.regularPrice || item.price || 0);
-
-              return (
-                <Link
-                  key={item._id}
-                  to={`/listing/${item._id}`}
-                  className="bg-white rounded-3xl overflow-hidden shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col group"
-                >
-                  <div className="h-52 w-full bg-slate-900 overflow-hidden relative">
-                    {primaryImg ? (
-                      <img
-                        src={primaryImg}
-                        alt={item.title}
-                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                      />
-                    ) : (
-                      <div className="w-full h-full flex items-center justify-center text-slate-400 text-xs">
-                        No Photo
-                      </div>
-                    )}
-
-                    {imgs.length > 0 && (
-                      <span className="absolute bottom-3 right-3 bg-black/60 text-white text-[10px] font-semibold px-2.5 py-1 rounded-md backdrop-blur-sm flex items-center gap-1">
-                        <FaCamera /> {imgs.length}
-                      </span>
-                    )}
-                  </div>
-
-                  <div className="p-5 flex flex-col flex-1 justify-between gap-3">
-                    <div>
-                      <h3 className="font-extrabold text-slate-800 text-base line-clamp-1 group-hover:text-emerald-600 transition-colors">
-                        {item.title}
-                      </h3>
-                      <p className="text-xs text-slate-500 flex items-center gap-1 mt-1 line-clamp-1 font-normal">
-                        <FaMapMarkerAlt className="text-emerald-600 flex-shrink-0" />
-                        {item.address || 'Lagos, Nigeria'}
-                      </p>
-                    </div>
-
-                    <div className="flex items-center gap-4 text-xs font-semibold text-slate-600 my-1">
-                      <span className="flex items-center gap-1">
-                        <FaBed className="text-emerald-600" /> {item.bedrooms || 0} Beds
-                      </span>
-                      <span className="flex items-center gap-1">
-                        <FaBath className="text-emerald-600" /> {item.bathrooms || 0} Baths
-                      </span>
-                    </div>
-
-                    <div className="pt-3 border-t border-slate-100 flex items-center justify-between">
-                      <p className="text-base font-black text-emerald-700">
-                        ₦{priceVal.toLocaleString()}
-                      </p>
-                      <span className="text-xs text-emerald-600 font-extrabold group-hover:translate-x-1 transition-transform">
-                        View Details →
-                      </span>
-                    </div>
-                  </div>
-                </Link>
-              );
-            })}
-          </div>
-        )}
-      </div>
-    </main>
+      ) : (
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          {listings.map((listing) => (
+            <Link
+              key={listing._id}
+              to={`/listing/${listing._id}`}
+              className="rounded-2xl bg-white border border-slate-200 overflow-hidden shadow-sm hover:shadow-md transition"
+            >
+              <img
+                src={listing.imageUrls?.[0] || listing.images?.[0] || '/placeholder.jpg'}
+                alt={listing.title || listing.name || displayTitle}
+                className="h-48 w-full object-cover"
+              />
+              <div className="p-4">
+                <span className="text-xs font-bold uppercase tracking-wide text-[#13865D]">
+                  {displayTitle}
+                </span>
+                <h2 className="text-lg font-bold text-[#102A43] mt-1 truncate">
+                  {listing.title || listing.name}
+                </h2>
+                <p className="text-sm text-slate-500 truncate mt-0.5">
+                  {listing.address || listing.location}
+                </p>
+                {listing.description && (
+                  <p className="text-xs text-slate-600 line-clamp-2 mt-2">
+                    {listing.description}
+                  </p>
+                )}
+              </div>
+            </Link>
+          ))}
+        </div>
+      )}
+    </div>
   );
 }

@@ -48,6 +48,15 @@ export default function AdminSidebar() {
       ),
     },
     {
+      name: 'Reports & Analytics',
+      path: '/admin/analytics',
+      icon: (
+        <svg className="w-6 h-6" fill="none" stroke="currentColor" strokeWidth="2.2" viewBox="0 0 24 24">
+          <path strokeLinecap="round" strokeLinejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
+        </svg>
+      ),
+    },
+    {
       name: 'Activity Logs',
       path: '/admin/logs',
       icon: (
@@ -66,7 +75,7 @@ export default function AdminSidebar() {
       ),
     },
     {
-      name: 'Content Management (Ads & Commissions)',
+      name: 'Content Management',
       path: '/admin/content',
       icon: (
         <svg className="w-6 h-6" fill="none" stroke="currentColor" strokeWidth="2.2" viewBox="0 0 24 24">
@@ -86,8 +95,8 @@ export default function AdminSidebar() {
   ];
 
   return (
-    <aside className="sticky top-[119px] md:top-[125px] h-[calc(100vh-109px)] md:h-[calc(100vh-125px)] w-16 md:w-20 shrink-0 bg-white border-r border-gray-200 z-40 flex flex-col items-center justify-between py-4 shadow-sm">
-      <nav className="flex flex-col items-center gap-2 w-full px-2">
+    <aside className="sticky top-[119px] md:top-[125px] h-[calc(100vh-109px)] md:h-[calc(100vh-125px)] w-16 md:w-20 shrink-0 bg-white border-r border-gray-200 z-40 flex flex-col items-center justify-between py-3 shadow-sm overflow-y-auto">
+      <nav className="flex flex-col items-center gap-1.5 w-full px-2">
         {navItems.map((item) => {
           const isActive = location.pathname === item.path;
           return (
@@ -95,7 +104,7 @@ export default function AdminSidebar() {
               key={item.path}
               to={item.path}
               title={item.name}
-              className={`w-11 h-11 md:w-12 md:h-12 rounded-2xl flex items-center justify-center transition-all ${
+              className={`w-10 h-10 md:w-11 md:h-11 rounded-2xl flex items-center justify-center transition-all ${
                 isActive
                   ? 'bg-[#102A43] text-white shadow-md'
                   : 'text-[#64748B] hover:bg-gray-100 hover:text-[#102A43]'
@@ -107,8 +116,7 @@ export default function AdminSidebar() {
         })}
       </nav>
 
-      {/* Admin Profile Avatar at bottom */}
-      <div className="flex flex-col items-center pb-2">
+      <div className="flex flex-col items-center pt-2">
         <Link
           to="/profile"
           title={currentUser.username}

@@ -57,12 +57,12 @@ export const getlistings = async (req, res, next) => {
     const sortField = rawSort === 'regularPrice' ? 'regularPrice' : 'createdAt';
     const sortOrder = req.query.order === 'asc' ? 1 : -1;
 
-    const searchTerm = req.query.searchTerm || '';
+ const searchTerm = req.query.searchTerm || '';
+    const propertyType = req.query.propertyType || '';
+    const category = req.query.category || '';
 
     const conditions = [];
 
-    // ONLY filter by searchTerm (location/keywords) in the backend. 
-    // This guarantees Epe/Ikeja searches work without breaking on missing 'type' DB fields!
     if (searchTerm.trim() !== '') {
       const searchRegex = new RegExp(searchTerm.trim(), 'i');
       conditions.push({
@@ -75,8 +75,20 @@ export const getlistings = async (req, res, next) => {
       });
     }
 
-    const query = conditions.length > 0 ? { $and: conditions } : {};
+    // Strictly filter by propertyType or category when selected
+    const selectedType = (propertyType || category).trim();
+    if (selectedType !== '' && selectedType.toLowerCase() !== 'all') {
+      const typeRegex = new RegExp(`^${selectedType}$`, 'i');
+      conditions.push({
+        $or: [
+          { propertyType: typeRegex },
+          { category: typeRegex },
+          { type: typeRegex },
+        ],
+      });
+    }
 
+    const query = conditions.length > 0 ? { $and: conditions } : {};
     const Property = (await import('../models/property.model.js')).default;
 
     const listings = await Property.find(query)

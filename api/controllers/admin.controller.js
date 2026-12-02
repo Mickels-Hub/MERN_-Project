@@ -71,7 +71,44 @@ export const getAllUsersAdmin = async (req, res, next) => {
     next(error);
   }
 };
+// Paste right here (after line 73):
+export const toggleUserRestriction = async (req, res, next) => {
+  try {
+    if (!req.user?.isAdmin) {
+      return next(errorHandler(403, 'Only admins can restrict or unrestrict users.'));
+    }
 
+    const user = await User.findById(req.params.userId || req.params.id);
+    if (!user) {
+      return next(errorHandler(404, 'User not found.'));
+    }
+
+    const currentlyRestricted = user.status === 'Restricted' || Boolean(user.isRestricted);
+    const nextRestricted = !currentlyRestricted;
+
+    user.status = nextRestricted ? 'Restricted' : 'Active';
+    user.isRestricted = nextRestricted;
+
+    await user.save();
+
+    if (typeof logAction === 'function') {
+      await logAction(
+        req.user,
+        nextRestricted ? 'Restrict User' : 'Unrestrict User',
+        `Set ${user.email || user.username} to ${user.status}`
+      );
+    }
+
+    const { password, ...rest } = user._doc;
+    res.status(200).json({
+      success: true,
+      message: nextRestricted ? 'User has been restricted.' : 'User has been unrestricted.',
+      user: rest,
+    });
+  } catch (error) {
+    next(error);
+  }
+};
 export const updateUserStatusAdmin = async (req, res, next) => {
   try {
     const { userId } = req.params;

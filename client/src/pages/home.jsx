@@ -1,6 +1,8 @@
 import React, { useEffect, useState } from 'react';
 import { customFetch } from '../utils/customFetch';
 import { Link, useNavigate } from 'react-router-dom';
+import HeroCmsWrapper from '../components/HeroCmsWrapper';
+import HomepageAdBanner from '../components/HomepageAdBanner';
 import { 
   FaSearch, 
   FaMapMarkerAlt, 
@@ -111,47 +113,46 @@ export default function Home() {
         }
       `}</style>
 
-      {/* ================= 1. CINEMATIC HERO SECTION WITH LEFT-TO-RIGHT SLIDE ================= */}
-      <section className="relative bg-[#102A43] text-white pt-20 pb-32 sm:pt-28 sm:pb-40 px-4 sm:px-8 overflow-hidden">
-        <div 
-          className="absolute inset-0 bg-cover bg-center opacity-30 scale-105 transition-transform duration-1000"
-          style={{ backgroundImage: `url('https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=1920&q=80')` }}
-        />
-        <div className="absolute inset-0 bg-gradient-to-r from-[#102A43] via-[#102A43]/90 to-transparent" />
+      {/* =============== 1. CINEMATIC HERO SECTION WITH CMS WRAPPER =============== */}
+      <HeroCmsWrapper>
+        <section className="relative bg-[#102A43] text-white pt-20 pb-32 sm:pt-28 sm:pb-40 px-4 sm:px-8 overflow-hidden">
+          <div
+            className="absolute inset-0 bg-cover bg-center opacity-30 scale-105 transition-transform duration-1000"
+            style={{ backgroundImage: `url('https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=1920&q=80')` }}
+          />
+          <div className="absolute inset-0 bg-gradient-to-r from-[#102A43] via-[#102A43]/90 to-transparent" />
 
-        <div className="relative z-10 max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-          
-          {/* SLIDE-IN ANIMATION CONTAINER */}
-          <div className="lg:col-span-8 space-y-6 text-left animate-slide-left">
-            
-            <h1 className="text-4xl sm:text-6xl font-black tracking-tight leading-none text-white">
-              Find Your Place in <span className="font-serif italic font-normal text-[#13865D]">Lagos</span>
-            </h1>
+          <div className="relative z-10 max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+            {/* SLIDE-IN ANIMATION CONTAINER */}
+            <div className="lg:col-span-8 space-y-6 text-left animate-slide-left">
+              <h1 className="text-4xl sm:text-6xl font-black tracking-tight leading-none text-white">
+                Find Your Place in <span className="font-serif italic font-normal text-[#13865D]">Lagos</span>
+              </h1>
 
-            <p className="text-slate-200 text-base sm:text-xl font-normal max-w-xl leading-relaxed">
-              Discover modern homes, apartments and premium properties across the city.
-            </p>
+              <p className="text-slate-200 text-base sm:text-xl font-normal max-w-xl leading-relaxed">
+                Discover modern homes, apartments and premium properties across the city.
+              </p>
 
-            <div className="flex flex-wrap items-center gap-4 pt-2">
-              <Link 
-                to="/search" 
-                className="bg-[#174A8B] hover:bg-[#12386a] text-white font-bold px-7 py-3.5 rounded-2xl shadow-xl hover:shadow-2xl transition-all duration-300 flex items-center gap-2 text-sm transform hover:-translate-y-0.5"
-              >
-                <span>Explore Locations</span>
-                <FaArrowRight size={14} />
-              </Link>
+              <div className="flex flex-wrap items-center gap-4 pt-2">
+                <Link
+                  to="/search"
+                  className="bg-[#174A8B] hover:bg-[#12386a] text-white font-bold px-7 py-3.5 rounded-2xl shadow-xl hover:shadow-2xl transition-all duration-300 flex items-center gap-2"
+                >
+                  <span>Explore Locations</span>
+                  <FaArrowRight size={14} />
+                </Link>
 
-              <Link 
-                to="/search?type=all" 
-                className="bg-white/10 hover:bg-white/20 text-white backdrop-blur-md font-semibold px-7 py-3.5 rounded-2xl shadow-md transition-all duration-300 text-sm transform hover:-translate-y-0.5"
-              >
-                Find a Home
-              </Link>
+                <Link
+                  to="/search?type=all"
+                  className="bg-white/10 hover:bg-white/20 text-white backdrop-blur-md font-semibold px-7 py-3.5 rounded-2xl shadow-md transition-all duration-300"
+                >
+                  Find a Home
+                </Link>
+              </div>
             </div>
-
           </div>
-        </div>
-      </section>
+        </section>
+      </HeroCmsWrapper>
 
       {/* ================= 2. FLOATING SEARCH PANEL ================= */}
       <div className="max-w-6xl mx-auto px-4 sm:px-8 -mt-16 sm:-mt-20 relative z-30 transition-all duration-500">
@@ -205,6 +206,7 @@ export default function Home() {
           </button>
         </form>
       </div>
+      <HomepageAdBanner />
 
       {/* ================= 3. QUICK-ACTION NAVIGATION ================= */}
       <section className="max-w-7xl mx-auto px-4 sm:px-8 pt-12 pb-8">

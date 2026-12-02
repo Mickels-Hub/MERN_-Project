@@ -26,9 +26,18 @@ export const signin = async (req, res, next) => {
     const validPassword = bcryptjs.compareSync(password, validUser.password);
     if (!validPassword) return next(errorHandler(401, 'Wrong credentials!'));
 
+    // Paste right here (between line 27 and line 28):
+    if (validUser.status === 'Restricted' || validUser.isRestricted) {
+      return next(
+        errorHandler(
+          403,
+          'Your account has been restricted by the administrator. Please contact support.'
+        )
+      );
+    }
+
     // Check if user is admin or explicitly force Admin for your specific email
     const isAdminUser = validUser.isAdmin || validUser.email === 'ugochukwumickel15@gmail.com';
-
     // Generate JWT token with user id and admin status
     const token = jwt.sign(
       { id: validUser._id, isAdmin: isAdminUser },

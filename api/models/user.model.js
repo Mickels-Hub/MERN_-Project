@@ -9,6 +9,15 @@ const userSchema = new mongoose.Schema(
       type: String,
       default: 'https://i.pinimg.com/originals/47/ba/71/47ba71f457434319819ac4a7cbd9988e.jpg',
     },
+    status: {
+      type: String,
+      enum: ['Active', 'Restricted'],
+      default: 'Active',
+    },
+    isRestricted: {
+      type: Boolean,
+      default: false,
+    },
     isAdmin: { type: Boolean, default: false },
     savedProperties: {
       type: Array,

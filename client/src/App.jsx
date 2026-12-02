@@ -1,5 +1,5 @@
-import React from 'react';
-import { BrowserRouter, Routes, Route } from 'react-router-dom';
+import React, { useEffect } from 'react';
+import { BrowserRouter, Routes, Route, useLocation } from 'react-router-dom';
 import { useSelector } from 'react-redux';
 
 // Pages
@@ -44,24 +44,34 @@ import AdminContentManagement from './pages/admin/AdminContentManagement';
 
 // Components & Layouts
 import Header from './components/header';
+import DailyEntryGate from './components/DailyEntryGate';
 import ProtectedRoute from './components/ProtectedRoute';
 import UserLayout from './components/UserLayout';
 import GlobalSidebar from './components/GlobalSidebar';
 import AdminSidebar from './components/AdminSidebar';
 import AdminProtectedRoute from './components/AdminProtectedRoute';
 
-export default function App() {
+function AppContent() {
   const { currentUser } = useSelector((state) => state.user);
+  const location = useLocation();
+
+  // Hide Header and ALL Sidebars on Sign In & Sign Up pages for everyone (Users, Admin, Guests)
+  const isAuthPage =
+    location.pathname === '/sign-in' || location.pathname === '/sign-up';
 
   return (
-    <BrowserRouter>
+    <>
+      <DailyEntryGate />
       <div className="min-h-screen bg-slate-100 flex flex-col">
-        {/* Top Header */}
-        <Header />
+        {/* Top Header: Hidden on Sign In / Sign Up */}
+        {!isAuthPage && <Header />}
 
         {/* Layout container with Sidebar on the left and content on the right */}
         <div className="flex flex-1 relative">
-          {currentUser && currentUser.isAdmin ? <AdminSidebar /> : <GlobalSidebar />}
+          {/* Sidebars ONLY show if logged in (currentUser exists) AND NOT on /sign-in or /sign-up */}
+          {!isAuthPage && currentUser && (
+            currentUser.isAdmin ? <AdminSidebar /> : <GlobalSidebar />
+          )}
 
           <main className="flex-1 min-h-screen overflow-x-hidden">
             <Routes>
@@ -119,6 +129,29 @@ export default function App() {
           </main>
         </div>
       </div>
+    </>
+  );
+}
+
+export default function App() {
+  useEffect(() => {
+    const originalFetch = window.fetch;
+    window.fetch = async (...args) => {
+      const response = await originalFetch(...args);
+      if (response.status === 401 && !window.location.pathname.includes('/sign-in')) {
+        localStorage.removeItem('persist:root');
+        window.location.href = '/sign-in';
+      }
+      return response;
+    };
+    return () => {
+      window.fetch = originalFetch;
+    };
+  }, []);
+
+  return (
+    <BrowserRouter>
+      <AppContent />
     </BrowserRouter>
   );
 }
