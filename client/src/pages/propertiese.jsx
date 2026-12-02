@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { customFetch } from '../utils/customFetch';
+import { customFetch } from '../Utils/customFetch';
 import {
   FaMapMarkerAlt,
   FaBed,
