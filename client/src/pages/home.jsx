@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { customFetch } from '../utils/customFetch';
+import { customFetch } from '../Utils/customFetch';
 import { Link, useNavigate } from 'react-router-dom';
 import HeroCmsWrapper from '../components/HeroCmsWrapper';
 import HomepageAdBanner from '../components/HomepageAdBanner';
