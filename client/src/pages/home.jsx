@@ -177,9 +177,9 @@ export default function Home() {
               onChange={(e) => setPropertyType(e.target.value)} 
               className="bg-transparent w-full text-sm font-semibold text-[#172B3A] focus:outline-none cursor-pointer"
             >
-              <option value="all">All Property Type</option>
+              <option value="all">All Property Types</option>
               <option value="rent">Apartments for Rent</option>
-              <option value="sale">Homes for Sales</option>
+              <option value="sale">Homes for Sale</option>
               <option value="rent">Shortlets</option>
             </select>
           </div>
