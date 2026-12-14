@@ -179,7 +179,7 @@ export default function Home() {
             >
               <option value="all">All Property Types</option>
               <option value="rent">Apartments for Rent</option>
-              <option value="sale">Homes for Sale</option>
+              <option value="sale">Homes for Sales</option>
               <option value="rent">Shortlets</option>
             </select>
           </div>
