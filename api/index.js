@@ -14,6 +14,10 @@ import adminRouter from './routes/admin.route.js';
 import dashboardRouter from './routes/dashboard.route.js';
 import reportRouter from './routes/report.route.js';
 import availabilityRouter from './routes/availability.route.js';
+//Hosting changes 1
+import path from 'path';
+import { fileURLToPath } from 'url';
+
 dotenv.config();
 
 mongoose
@@ -26,8 +30,16 @@ mongoose
   });
 
 const app = express();
+//Hosting changes 2
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
+const clientPath = path.join(__dirname, '../client/dist');
+
 app.use(cors({
-  origin: 'http://localhost:5173',
+  origin: [
+    'http://localhost:5173',
+    'https://mern-project-wzop.onrender.com'  //Hosting changes 3
+  ],
   credentials: true,
 }));
 
@@ -46,9 +58,22 @@ app.use('/api/dashboard', dashboardRouter);
 app.use('/api/reports', reportRouter);
 app.use('/api/availability', availabilityRouter);
 
-app.listen(3000, () => {
-  console.log('Server is running on port 3000!');
+//Hosting changes 4
+// Serve React frontend
+app.use(express.static(clientPath));
+// Handle React frontend routes
+app.get('/{*splat}', (req, res, next) => {
+  if (req.path.startsWith('/api/')) return next();
+  res.sendFile(path.join(clientPath, 'index.html'));
 });
+//Hosting changes 4 ends
+
+//Hosting changes 5
+const PORT = process.env.PORT || 3000;
+app.listen(PORT, () => {
+  console.log(`Server is running on port ${PORT}!`);
+});
+//Hosting changes 5 ends
 
 app.use((err, req, res, next) => {
   const statusCode = err.statusCode || 500;
