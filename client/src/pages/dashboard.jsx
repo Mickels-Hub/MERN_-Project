@@ -12,7 +12,43 @@ export default function Dashboard() {
   const unlockedCount = currentUser?.unlockedContacts?.length || currentUser?.unlocked?.length || 0;
 
   const [recentListings, setRecentListings] = useState([]);
+const [liveCounts, setLiveCounts] = useState({
+    saved: savedCount,
+    compared: comparedCount,
+    searches: searchesCount,
+  });
 
+  useEffect(() => {
+    const fetchLiveCounts = async () => {
+      try {
+        const [savedRes, compareRes, searchRes] = await Promise.all([
+          fetch('/api/dashboard/saved', { credentials: 'include' }),
+          fetch('/api/dashboard/compare', { credentials: 'include' }),
+          fetch('/api/user/searches', { credentials: 'include' }),
+        ]);
+
+        const [savedData, compareData, searchData] = await Promise.all([
+          savedRes.ok ? savedRes.json() : null,
+          compareRes.ok ? compareRes.json() : null,
+          searchRes.ok ? searchRes.json() : null,
+        ]);
+
+        setLiveCounts({
+          saved: Array.isArray(savedData?.properties) ? savedData.properties.length : savedCount,
+          compared: Array.isArray(compareData?.properties) ? compareData.properties.length : comparedCount,
+          searches: Array.isArray(searchData?.searches)
+            ? searchData.searches.length
+            : Array.isArray(searchData)
+            ? searchData.length
+            : searchesCount,
+        });
+      } catch (err) {
+        console.error('Error syncing dashboard counts:', err);
+      }
+    };
+
+    fetchLiveCounts();
+  }, [savedCount, comparedCount, searchesCount]);
   useEffect(() => {
     const fetchRecentProperties = async () => {
       if (!currentUser?._id && !currentUser?.id) return;
@@ -21,11 +57,13 @@ export default function Dashboard() {
         const userId = currentUser._id || currentUser.id;
 
         // 1. Sync User DB State
-        const userRes = await fetch(`/api/user/${userId}`);
-        if (userRes.ok) {
-          const updatedUser = await userRes.json();
-          dispatch({ type: 'user/signInSuccess', payload: updatedUser });
-        }
+          const userRes = await fetch(`/api/user/${userId}`, { credentials: 'include' });
+if (userRes.ok) {
+  const updatedUser = await userRes.json();
+  if (updatedUser && updatedUser._id) {
+    dispatch({ type: 'user/signInSuccess', payload: updatedUser });
+  }
+}
 
         // 2. Fetch live properties for recently viewed/saved
         const listingsRes = await fetch('/api/listing/get?limit=3');
@@ -72,7 +110,7 @@ export default function Dashboard() {
             Saved Properties
           </div>
           <div className="text-4xl font-black text-slate-800">
-            {savedCount}
+            {liveCounts.saved}
           </div>
         </Link>
 
@@ -84,7 +122,7 @@ export default function Dashboard() {
             Compared Properties
           </div>
           <div className="text-4xl font-black text-slate-800">
-            {comparedCount}
+            {liveCounts.compared}
           </div>
         </Link>
 
@@ -96,7 +134,7 @@ export default function Dashboard() {
             Saved Searches
           </div>
           <div className="text-4xl font-black text-slate-800">
-            {searchesCount}
+            {liveCounts.searches}
           </div>
         </Link>
 

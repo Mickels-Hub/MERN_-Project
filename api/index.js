@@ -13,6 +13,7 @@ import cors from 'cors';
 import adminRouter from './routes/admin.route.js';
 import dashboardRouter from './routes/dashboard.route.js';
 import reportRouter from './routes/report.route.js';
+import availabilityRouter from './routes/availability.route.js';
 dotenv.config();
 
 mongoose
@@ -43,6 +44,7 @@ app.use('/api/paystack', paystackRouter);
 app.use('/api/admin', adminRouter);
 app.use('/api/dashboard', dashboardRouter);
 app.use('/api/reports', reportRouter);
+app.use('/api/availability', availabilityRouter);
 
 app.listen(3000, () => {
   console.log('Server is running on port 3000!');

@@ -68,21 +68,15 @@ export default function DailyEntryGate() {
     navigate('/');
   };
 
-  return (
-    <div className="fixed inset-0 z-[9999] flex items-center justify-center bg-gradient-to-br from-[#071526] via-[#102A43] to-[#0B2239] overflow-hidden p-4">
-      {/* Stylish Deep Blue Architectural Mesh & Glows */}
-      <div
-        className="absolute inset-0 pointer-events-none opacity-25"
-        style={{
-          backgroundImage:
-            'radial-gradient(circle at 1px 1px, rgba(96, 165, 250, 0.45) 1px, transparent 0)',
-          backgroundSize: '36px 36px',
-        }}
-      />
-      <div className="absolute -top-32 left-1/4 w-[500px] h-[500px] bg-[#174A8B]/40 rounded-full blur-[120px] pointer-events-none" />
-      <div className="absolute -bottom-32 right-1/4 w-[460px] h-[460px] bg-[#1D63B8]/30 rounded-full blur-[110px] pointer-events-none" />
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[680px] h-[340px] border border-sky-400/10 rounded-full rotate-12 pointer-events-none" />
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[860px] h-[440px] border border-blue-400/10 rounded-full -rotate-6 pointer-events-none" />
+   return (
+    <div className="fixed inset-0 z-[9999] flex items-center justify-center bg-[#F8FAFC] overflow-hidden p-4">
+      {/* MiEstate Light App Background + Blue Globe Accent */}
+      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[520px] h-[520px] bg-gradient-to-tr from-[#174A8B]/20 via-sky-400/20 to-[#13865D]/15 rounded-full blur-[80px] pointer-events-none" />
+      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[420px] h-[420px] rounded-full border border-[#174A8B]/15 bg-gradient-to-b from-[#174A8B]/10 to-transparent pointer-events-none" />
+      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[580px] h-[580px] rounded-full border border-sky-500/10 pointer-events-none" />
+
+      {/* Center Card */}
+      {/* Center Card */}
 
       {/* Center Card */}
       <div className="relative z-10 w-full max-w-md bg-[#0E2036]/90 border border-blue-400/20 rounded-2xl shadow-[0_25px_70px_rgba(3,10,24,0.75)] p-8 text-center backdrop-blur-xl">

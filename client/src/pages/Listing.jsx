@@ -2,6 +2,8 @@ import { useEffect, useState } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import { useSelector, useDispatch } from 'react-redux';
 import { usePaystackPayment } from 'react-paystack';
+import AvailabilityRequestBox from '../components/AvailabilityRequestBox';
+import GuestActionRedirectModal from '../components/GuestActionRedirectModal';
 import { updateUserSuccess } from '../redux/user/userSlice';
 import {
   FaBed,
@@ -30,6 +32,98 @@ export default function Listing() {
 
   const [isSaved, setIsSaved] = useState(false);
   const [isCompared, setIsCompared] = useState(false);
+const [guestPrompt, setGuestPrompt] = useState({ open: false, label: '' });
+
+const triggerGuestRedirect = (label) => {
+  setGuestPrompt({ open: true, label });
+};
+const handleSavePropertyClick = async () => {
+  if (!currentUser) {
+    triggerGuestRedirect('save properties');
+    return;
+  }
+
+  const propertyId = listing?._id || listingId;
+  if (!propertyId) return;
+
+  try {
+    const res = await fetch('/api/dashboard/saved', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      credentials: 'include',
+      body: JSON.stringify({ propertyId }),
+    });
+    const data = await res.json();
+    if (res.ok && data?.success && Array.isArray(data.properties)) {
+      const nowSaved = data.properties.some(
+        (item) => (typeof item === 'string' ? item : item._id) === propertyId
+      );
+      setIsSaved(nowSaved);
+    }
+  } catch (err) {
+    console.error('Failed to toggle saved property:', err);
+  }
+};
+
+const handleCompareClick = async () => {
+    if (!currentUser) {
+      triggerGuestRedirect('compare properties');
+      return;
+    }
+
+    const propertyId = listing?._id || listingId;
+    if (!propertyId) return;
+
+    try {
+      // 1. Check live compared list from backend first
+      const checkRes = await fetch('/api/dashboard/compare', { credentials: 'include' });
+      const checkData = checkRes.ok ? await checkRes.json() : null;
+      const currentList = Array.isArray(checkData?.properties) ? checkData.properties : [];
+
+      const alreadyInCompare = currentList.some(
+        (item) => (typeof item === 'string' ? item : item._id) === propertyId
+      );
+
+      // 2. Block 4th listing BEFORE toggling state or button color
+      if (!alreadyInCompare && currentList.length >= 3) {
+        alert('Please note: You can only compare 3 listings at a time. Remove one from Compare Properties to add this listing.');
+        return;
+      }
+
+      // 3. Toggle on backend and update button only from confirmed backend response
+      const res = await fetch('/api/dashboard/compare', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        credentials: 'include',
+        body: JSON.stringify({ propertyId }),
+      });
+      const data = await res.json();
+      if (res.ok && data?.success && Array.isArray(data.properties)) {
+        const nowCompared = data.properties.some(
+          (item) => (typeof item === 'string' ? item : item._id) === propertyId
+        );
+        setIsCompared(nowCompared);
+      }
+    } catch (err) {
+      console.error('Failed to toggle compare property:', err);
+    }
+  };
+
+const handleReportListingClick = () => {
+  if (!currentUser) {
+    triggerGuestRedirect('report a listing');
+    return;
+  }
+  setShowReportModal(true);
+};
+
+const handlePaystackClick = () => {
+  if (!currentUser) {
+    triggerGuestRedirect('pay the inspection fee via Paystack');
+    return;
+  }
+  initializePayment(onSuccess, onClose);
+};
 
   const params = useParams();
   const listingId = params.listingId || params.id;
@@ -62,14 +156,44 @@ export default function Listing() {
     fetchListing();
   }, [listingId]);
 
-  useEffect(() => {
-    if (currentUser && listingId) {
-      setIsSaved(currentUser.savedProperties?.includes(listingId) || false);
-      setIsCompared(currentUser.comparedProperties?.includes(listingId) || false);
-    }
+ useEffect(() => {
+    const syncUserListingStatus = async () => {
+      if (!currentUser || !listingId) {
+        setIsSaved(false);
+        setIsCompared(false);
+        return;
+      }
+
+      try {
+        const [savedRes, compareRes] = await Promise.all([
+          fetch('/api/dashboard/saved', { credentials: 'include' }),
+          fetch('/api/dashboard/compare', { credentials: 'include' }),
+        ]);
+
+        if (savedRes.ok) {
+          const savedData = await savedRes.json();
+          const savedList = Array.isArray(savedData?.properties) ? savedData.properties : [];
+          const foundSaved = savedList.some(
+            (item) => (typeof item === 'string' ? item : item._id) === listingId
+          );
+          setIsSaved(foundSaved);
+        }
+
+        if (compareRes.ok) {
+          const compareData = await compareRes.json();
+          const compareList = Array.isArray(compareData?.properties) ? compareData.properties : [];
+          const foundCompared = compareList.some(
+            (item) => (typeof item === 'string' ? item : item._id) === listingId
+          );
+          setIsCompared(foundCompared);
+        }
+      } catch (err) {
+        console.error('Error checking saved/compare status:', err);
+      }
+    };
+
+    syncUserListingStatus();
   }, [currentUser, listingId]);
-
-
 
 
 const handleToggleSave = async () => {
@@ -267,7 +391,7 @@ const handleReportSubmit = async (e) => {
           {/* Interactive Bookmark (Save) & Compare Action Buttons */}
           <div className="flex items-center gap-3">
             <button
-              onClick={handleToggleSave}
+              onClick={handleSavePropertyClick}
               className={`flex items-center gap-2 px-4 py-2.5 rounded-xl font-medium transition-all shadow-sm ${
                 isSaved
                   ? 'bg-[#102A43] text-white'
@@ -282,7 +406,7 @@ const handleReportSubmit = async (e) => {
 
           {/* Add to Compare Button */}
 <button
-  onClick={handleToggleCompare}
+  onClick={handleCompareClick}
   className={`flex items-center gap-2 px-4 py-2.5 rounded-xl font-medium transition-all shadow-sm ${
     isCompared
       ? 'bg-[#13865D] text-white'
@@ -338,7 +462,8 @@ const handleReportSubmit = async (e) => {
   </li>
 </ul>
 <button
-  onClick={() => setShowReportModal(true)}
+  type="button"
+  onClick={handleReportListingClick}
   className="text-xs text-red-500 hover:underline block text-left -mt-2 mb-2"
 >
   Report this listing
@@ -420,16 +545,20 @@ const handleReportSubmit = async (e) => {
     </div>
   </div>
 )}
+<AvailabilityRequestBox
+  listingId={listing._id}
+  listingTitle={listing.title || listing.name}
+/>
 
         {/* 3. Paystack Inspection Lock */}
-        <div className="mt-4 pt-2">
+        <div className="mt-1 pt-0">
           {!userPaid ? (
             <div className="flex flex-col items-start gap-2">
               <p className="text-slate-600 text-sm">
                 Inspection Fee: <span className="font-bold text-slate-950">₦{inspectionFeeNaira.toLocaleString()}</span>
               </p>
               <button
-                onClick={() => initializePayment(onSuccess, onClose)}
+                onClick={handlePaystackClick}
                 className="text-emerald-700 font-bold hover:text-emerald-900 underline underline-offset-4 text-base cursor-pointer bg-transparent p-0 border-none"
               >
                 Pay inspection fee to view landlord contact details &rarr;
@@ -448,6 +577,13 @@ const handleReportSubmit = async (e) => {
             </div>
           )}
         </div>
+        <GuestActionRedirectModal
+        isOpen={guestPrompt.open}
+       actionName={guestPrompt.label}
+      onClose={() => setGuestPrompt({ open: false, label: '' })}
+      redirectTo="/sign-up"
+      seconds={3}
+      />
       </div>
     </main>
   );

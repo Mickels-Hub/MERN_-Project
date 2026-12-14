@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import React, { useEffect, useState, useRef } from 'react';
 import { useNavigate, useLocation, Link } from 'react-router-dom';
 import {
   FaSearch,
@@ -10,7 +10,8 @@ import {
 
 export default function Search() {
   const navigate = useNavigate();
-  const location = useLocation();
+  const location = useLocation()
+  const resultsRef = useRef(null);
 
   const [sidebarData, setSidebarData] = useState({
     searchTerm: '',
@@ -64,13 +65,22 @@ export default function Search() {
       setListings([]);
     }
   }, [location.search]);
+  
 
 const handleSubmit = async (e) => {
     e.preventDefault();
 
     const queryTerm = sidebarData.searchTerm?.trim();
     if (!queryTerm) return;
-
+    const scrollToResults = () => {
+  setTimeout(() => {
+    resultsRef.current?.scrollIntoView({
+      behavior: 'smooth',
+      block: 'start',
+    });
+  }, 100);
+};
+scrollToResults();
     // 1. Record search query in history backend and WAIT for it to finish
     try {
       await fetch('/api/user/save-search', {
@@ -172,8 +182,8 @@ const handleSubmit = async (e) => {
         </form>
       </div>
 
-      {/* 3. Search Results & Empty States */}
-      <div className="max-w-6xl mx-auto px-4 mt-10">
+       {/* 3. Search Results & Empty States */}
+        <div ref={resultsRef} className="max-w-6xl mx-auto px-4 mt-10 scroll-mt-16">
         {loading && (
           <div className="flex flex-col items-center justify-center my-12 text-slate-600 gap-2">
             <FaSpinner className="animate-spin text-3xl text-emerald-600" />

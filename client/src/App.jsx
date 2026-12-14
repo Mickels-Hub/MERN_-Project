@@ -41,6 +41,8 @@ import AdminReportsAnalytics from './pages/admin/AdminReportsAnalytics';
 import AdminActivityLogs from './pages/admin/AdminActivityLogs';
 import AdminHomepageManagement from './pages/admin/AdminHomepageManagement';
 import AdminContentManagement from './pages/admin/AdminContentManagement';
+import AdminAvailabilityRequests from './pages/admin/AdminAvailabilityRequests';
+import AdminAiEmailOperator from './pages/admin/AdminAiEmailOperator';
 
 // Components & Layouts
 import Header from './components/header';
@@ -89,17 +91,19 @@ function AppContent() {
               <Route path="/community" element={<Help />} />
               <Route path="/help" element={<Help />} />
 
-              {/* Protected Routes */}
-              <Route element={<ProtectedRoute />}>
-                <Route path="/listing/:listingId" element={<Listing />} />
-                <Route path="/properties" element={<Properties />} />
-                <Route path="/property-types" element={<PropertyTypes />} />
-                <Route path="/category/:categoryName" element={<CategoryView />} />
-                <Route path="/location/:locationName" element={<LocationView />} />
-                <Route path="/locations" element={<Locations />} />
-                <Route path="/create-listing" element={<CreateListing />} />
-                <Route path="/update-listing/:listingId" element={<CreateListing />} />
-              </Route>
+              {/* Public Browsing Routes (Accessible to Guests) */}
+              <Route path="/listing/:listingId" element={<Listing />} />
+              <Route path="/properties" element={<Properties />} />
+              <Route path="/property-types" element={<PropertyTypes />} />
+              <Route path="/category/:categoryName" element={<CategoryView />} />
+              <Route path="/location/:locationName" element={<LocationView />} />
+              <Route path="/locations" element={<Locations />} />
+
+            {/* Protected Listing Creation / Editing Routes */}
+            <Route element={<ProtectedRoute />}>
+            <Route path="/create-listing" element={<CreateListing />} />
+            <Route path="/update-listing/:listingId" element={<CreateListing />} />
+            </Route>
 
               {/* User Dashboard Sub-Routes */}
               <Route element={<UserLayout />}>
@@ -123,6 +127,8 @@ function AppContent() {
                   <Route path="logs" element={<AdminActivityLogs />} />
                   <Route path="cms" element={<AdminHomepageManagement />} />
                   <Route path="content" element={<AdminContentManagement />} />
+                  <Route path="availability-requests" element={<AdminAvailabilityRequests />} />
+                  <Route path="ai-email-operator" element={<AdminAiEmailOperator />} /> 
                 </Route>
               </Route>
             </Routes>

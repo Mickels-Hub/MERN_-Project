@@ -1,9 +1,11 @@
 import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
+import { useSelector } from 'react-redux';
 
 export default function MySearches() {
   const [searches, setSearches] = useState([]);
   const [loading, setLoading] = useState(true);
+  const { currentUser } = useSelector((state) => state.user);
 
   useEffect(() => {
     fetchSearches();
@@ -14,14 +16,24 @@ export default function MySearches() {
       const res = await fetch('/api/user/searches', { credentials: 'include' });
       const data = await res.json();
       
-      console.log('API Response Data:', data); // <-- Add this log
+      const backendList = Array.isArray(data)
+        ? data
+        : Array.isArray(data?.searches)
+        ? data.searches
+        : Array.isArray(data?.userSearches)
+        ? data.userSearches
+        : Array.isArray(data?.data)
+        ? data.data
+        : [];
 
-      if (Array.isArray(data)) {
-        setSearches(data);
-      } else if (data.success && Array.isArray(data.searches)) {
-        setSearches(data.searches);
-      } else if (Array.isArray(data.userSearches)) {
-        setSearches(data.userSearches);
+      if (backendList.length > 0) {
+        setSearches(backendList);
+      } else {
+        const userSavedSearches =
+          currentUser?.savedSearches ||
+          currentUser?.searches ||
+          JSON.parse(localStorage.getItem('miestate_searches') || '[]');
+        setSearches(Array.isArray(userSavedSearches) ? userSavedSearches : []);
       }
     } catch (error) {
       console.error('Failed to load search history:', error);

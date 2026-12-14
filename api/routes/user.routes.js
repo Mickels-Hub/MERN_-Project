@@ -1,4 +1,5 @@
 import express from 'express';
+import User from '../models/user.model.js';
 import { verifyToken } from '../utils/verifyUser.js';
 import { 
   updateUser, 
@@ -23,6 +24,20 @@ router.post('/update/:id', verifyToken, updateUser);
 router.get('/unlocks/:id', verifyToken, getUserUnlocks);
 router.post('/favorite', verifyToken, toggleFavorite);
 router.get('/favorites/:id', verifyToken, getUserFavorites);
+router.get('/:id', verifyToken, async (req, res, next) => {
+  try {
+    const user = await User.findById(req.params.id).select('-password');
+    if (!user) {
+      return res.status(200).json({ success: false, user: null });
+    }
+    res.status(200).json(user);
+  } catch (error) {
+    if (error.name === 'CastError') {
+      return res.status(200).json({ success: false, user: null });
+    }
+    next(error);
+  }
+});
 
 // New Dashboard & Feature Routes
 router.post('/save-listing/:listingId', verifyToken, toggleSaveListing);
