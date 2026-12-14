@@ -17,6 +17,7 @@ import availabilityRouter from './routes/availability.route.js';
 //Hosting changes 1
 import path from 'path';
 import { fileURLToPath } from 'url';
+import fs from 'fs';
 
 dotenv.config();
 
@@ -34,6 +35,12 @@ const app = express();
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 const clientPath = path.join(__dirname, '../client/dist');
+console.log('Frontend directory:', clientPath);
+console.log('Frontend folder exists:', fs.existsSync(clientPath));
+console.log(
+  'Frontend index exists:',
+  fs.existsSync(path.join(clientPath, 'index.html'))
+);
 
 app.use(cors({
   origin: [
