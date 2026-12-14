@@ -38,7 +38,7 @@ const clientPath = path.join(__dirname, '../client/dist');
 app.use(cors({
   origin: [
     'http://localhost:5173',
-    'https://mern-project-wzop.onrender.com'  //Hosting changes 3
+    'https://mi-estate.onrender.com'  //Hosting changes 3
   ],
   credentials: true,
 }));
