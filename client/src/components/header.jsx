@@ -11,6 +11,9 @@ import { useSelector } from 'react-redux';
 import { useEffect, useState, useRef } from 'react';
 import MiestateLogo from './MiestateLogo';
 
+const DEFAULT_AVATAR =
+  "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%2313865D'><circle cx='12' cy='12' r='12' fill='%23E6F4EA'/><path d='M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z'/></svg>";
+
 export default function Header() {
   const { currentUser } = useSelector((state) => state.user);
   const [showProfileMenu, setShowProfileMenu] = useState(false);
@@ -99,8 +102,13 @@ export default function Header() {
                 className="flex items-center gap-2 focus:outline-none cursor-pointer"
               >
                 <img
-                  src={currentUser.avatar}
-                  alt="profile"
+                  src={currentUser?.avatar || DEFAULT_AVATAR}
+                  alt={currentUser?.username || 'profile'}
+                  referrerPolicy="no-referrer"
+                  onError={(e) => {
+                    e.currentTarget.onerror = null;
+                    e.currentTarget.src = DEFAULT_AVATAR;
+                  }}
                   className="rounded-full h-8 w-8 object-cover border-2 border-emerald-400"
                 />
               </button>

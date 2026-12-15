@@ -45,7 +45,7 @@ console.log(
 app.use(cors({
   origin: [
     'http://localhost:5173',
-    'https://mi-estate.onrender.com'  //Hosting changes 3
+    'https://mern-service-do3l.onrender.com'  //Hosting changes 3
   ],
   credentials: true,
 }));
