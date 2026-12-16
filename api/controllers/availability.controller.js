@@ -1,6 +1,6 @@
-import nodemailer from 'nodemailer';
 import AvailabilityRequest from '../models/availabilityRequest.model.js';
 import { errorHandler } from '../utils/error.js';
+import { sendEmail } from '../utils/sendEmail.js';
 
 // 1. User submits an availability request before payment
 export const createAvailabilityRequest = async (req, res, next) => {
@@ -37,6 +37,33 @@ export const createAvailabilityRequest = async (req, res, next) => {
       phone: phone?.trim() || '',
       message: message.trim(),
     });
+
+    // Notify admin via Resend (HTTPS port 443) without blocking the request if email fails
+    try {
+      await sendEmail({
+        to: 'Ugochukwumickel15@gmail.com',
+        subject: `New Availability Request — ${newRequest.listingTitle}`,
+        html: `
+          <div style="font-family: 'Segoe UI', Arial, sans-serif; max-width: 600px; margin: 0 auto; border: 1px solid #e2e8f0; border-radius: 12px; overflow: hidden;">
+            <div style="background-color: #102A43; padding: 20px 24px; color: #ffffff;">
+              <h2 style="margin: 0; font-size: 20px;">MiEstate</h2>
+              <p style="margin: 4px 0 0; font-size: 12px; color: #cbd5e1;">New Property Availability Request</p>
+            </div>
+            <div style="padding: 24px; color: #1e293b; line-height: 1.6; font-size: 14px;">
+              <p><strong>Property:</strong> ${newRequest.listingTitle} (ID: ${newRequest.listingId})</p>
+              <p><strong>Name:</strong> ${newRequest.name}</p>
+              <p><strong>Preferred Contact:</strong> ${newRequest.preferredContact}</p>
+              <p><strong>Email:</strong> ${newRequest.email || 'Not provided'}</p>
+              <p><strong>Phone:</strong> ${newRequest.phone || 'Not provided'}</p>
+              <p><strong>Message:</strong> ${newRequest.message}</p>
+            </div>
+          </div>
+        `,
+        text: `New Availability Request for ${newRequest.listingTitle}\nName: ${newRequest.name}\nContact via: ${newRequest.preferredContact}\nEmail: ${newRequest.email || 'N/A'}\nPhone: ${newRequest.phone || 'N/A'}\nMessage: ${newRequest.message}`,
+      });
+    } catch (emailErr) {
+      console.error('Availability request notification email failed:', emailErr.message);
+    }
 
     return res.status(201).json({
       success: true,
@@ -99,18 +126,6 @@ export const sendAiOperatorEmail = async (req, res, next) => {
       return next(errorHandler(400, 'Name, recipient email, subject, and message body are required.'));
     }
 
-    // Inside your sendAvailabilityEmail controller function:
-const transporter = nodemailer.createTransport({
-  service: 'gmail',
-  auth: {
-    user: process.env.EMAIL_USER,
-    pass: process.env.EMAIL_PASS,
-  },
-  tls: {
-    rejectUnauthorized: false,
-  },
-});
-
     const htmlTemplate = `
       <div style="font-family: 'Segoe UI', Arial, sans-serif; max-width: 600px; margin: 0 auto; border: 1px solid #e2e8f0; border-radius: 12px; overflow: hidden;">
         <div style="background-color: #102A43; padding: 20px 24px; color: #ffffff;">
@@ -126,8 +141,8 @@ const transporter = nodemailer.createTransport({
       </div>
     `;
 
-    await transporter.sendMail({
-      from: `"MiEstate Support" <${process.env.EMAIL_USER}>`,
+    // Sends over HTTPS (port 443) via Resend instead of blocked SMTP ports
+    await sendEmail({
       to: recipientEmail.trim(),
       subject: subject.trim(),
       text: body,
