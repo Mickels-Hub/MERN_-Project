@@ -34,11 +34,6 @@ const userSlice = createSlice({
       state.error = action.payload;
       state.loading = false;
     },
-  },
-  updateUserFailure: (state, action) => {
-      state.error = action.payload;
-      state.loading = false;
-    },
     signOutUserStart: (state) => {
       state.loading = true;
     },
@@ -62,8 +57,8 @@ const userSlice = createSlice({
     deleteUserFailure: (state, action) => {
       state.error = action.payload;
       state.loading = false;
-      
     },
+  },
 });
 
 export const {
@@ -73,10 +68,10 @@ export const {
   updateUserStart,
   updateUserSuccess,
   updateUserFailure,
-    deleteUserStart,
-    deleteUserSuccess,
-    deleteUserFailure,
-    signOutUserStart,
+  deleteUserStart,
+  deleteUserSuccess,
+  deleteUserFailure,
+  signOutUserStart,
   signOutUserSuccess,
   signOutUserFailure,
 } = userSlice.actions;
