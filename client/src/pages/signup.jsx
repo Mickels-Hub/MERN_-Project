@@ -43,69 +43,72 @@ export default function SignUp() {
   };
 
   return (
-    <div className="min-h-screen bg-slate-100 flex items-center justify-center p-4">
-      <div className="w-full max-w-4xl bg-white rounded-3xl shadow-2xl overflow-hidden grid grid-cols-1 lg:grid-cols-2 border border-slate-200/70">
-        {/* Left Branded Panel */}
-        <div className="relative hidden lg:flex flex-col justify-between p-9 text-white overflow-hidden bg-gradient-to-br from-[#102A43] via-[#174A8B] to-[#13865D]">
-          {/* Subtle decorative glows */}
-          <div className="absolute -top-24 -right-24 w-64 h-64 rounded-full bg-emerald-400/20 blur-3xl" />
-          <div className="absolute -bottom-24 -left-24 w-64 h-64 rounded-full bg-blue-300/15 blur-3xl" />
+    <div className="min-h-screen w-full grid grid-cols-1 lg:grid-cols-2 bg-white">
+      {/* Left Branded Image Panel (Edge-to-Edge, NO baked-in text) */}
+      <div className="relative hidden lg:flex flex-col justify-between p-12 text-white overflow-hidden">
+        <img
+          src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1400&q=80"
+          alt="Modern residential property"
+          className="absolute inset-0 w-full h-full object-cover"
+        />
+        <div className="absolute inset-0 bg-gradient-to-br from-[#102A43]/95 via-[#174A8B]/80 to-[#13865D]/75" />
 
-          {/* Clean Logo (no border) */}
-          <div className="relative z-10 flex items-center gap-2.5">
-            <img
-              src="/logo(1).svg"
-              alt="Miestate Logo"
-              className="h-9 w-9 object-contain"
-            />
-            <div>
-              <h2 className="text-xl font-bold tracking-tight leading-none">
-                Miestate
-              </h2>
-              <p className="text-[11px] text-slate-200 mt-0.5">
-                Find a place to call home
-              </p>
-            </div>
-          </div>
-
-          {/* Center Pitch */}
-          <div className="relative z-10 my-auto py-6">
-            <h1 className="text-3xl font-bold leading-snug mb-2.5">
-              Your next home in Lagos starts right here.
-            </h1>
-            <p className="text-slate-200 text-sm leading-relaxed max-w-sm">
-              Join Miestate to browse verified apartments, confirm availability
-              before paying, and connect directly with property owners.
+        {/* Clean Logo */}
+        <div className="relative z-10 flex items-center gap-2.5">
+          <img
+            src="/logo(1).svg"
+            alt="Miestate Logo"
+            className="h-9 w-9 object-contain"
+          />
+          <div>
+            <h2 className="text-xl font-bold tracking-tight leading-none">
+              Miestate
+            </h2>
+            <p className="text-[11px] text-slate-200 mt-0.5">
+              Find a place to call home
             </p>
-          </div>
-
-          {/* Bottom Feature Checklist */}
-          <div className="relative z-10 flex flex-col gap-2 pt-4 border-t border-white/20 text-sm text-slate-100">
-            <div className="flex items-center gap-2">
-              <span className="h-5 w-5 rounded-full bg-[#13865D] flex items-center justify-center text-xs font-bold shrink-0">
-                ✓
-              </span>
-              <span>Check property availability before unlocking</span>
-            </div>
-            <div className="flex items-center gap-2">
-              <span className="h-5 w-5 rounded-full bg-[#13865D] flex items-center justify-center text-xs font-bold shrink-0">
-                ✓
-              </span>
-              <span>Save favorite listings &amp; track your unlocks</span>
-            </div>
-            <div className="flex items-center gap-2">
-              <span className="h-5 w-5 rounded-full bg-[#13865D] flex items-center justify-center text-xs font-bold shrink-0">
-                ✓
-              </span>
-              <span>Instant email updates from Miestate Support</span>
-            </div>
           </div>
         </div>
 
-        {/* Right Form Panel */}
-        <div className="p-7 sm:p-9 flex flex-col justify-center">
+        {/* Center Pitch */}
+        <div className="relative z-10 my-auto max-w-md">
+          <h1 className="text-4xl font-bold leading-tight mb-3">
+            Your next home in Lagos starts right here.
+          </h1>
+          <p className="text-slate-200 text-sm leading-relaxed">
+            Join Miestate to browse verified apartments, confirm availability
+            before paying, and connect directly with property owners.
+          </p>
+        </div>
+
+        {/* Bottom Feature Checklist */}
+        <div className="relative z-10 flex flex-col gap-2.5 pt-5 border-t border-white/20 text-sm text-slate-100 max-w-md">
+          <div className="flex items-center gap-2.5">
+            <span className="h-5 w-5 rounded-full bg-[#13865D] flex items-center justify-center text-xs font-bold shrink-0">
+              ✓
+            </span>
+            <span>Check property availability before unlocking</span>
+          </div>
+          <div className="flex items-center gap-2.5">
+            <span className="h-5 w-5 rounded-full bg-[#13865D] flex items-center justify-center text-xs font-bold shrink-0">
+              ✓
+            </span>
+            <span>Save favorite listings &amp; track your unlocks</span>
+          </div>
+          <div className="flex items-center gap-2.5">
+            <span className="h-5 w-5 rounded-full bg-[#13865D] flex items-center justify-center text-xs font-bold shrink-0">
+              ✓
+            </span>
+            <span>Instant email updates from Miestate Support</span>
+          </div>
+        </div>
+      </div>
+
+      {/* Right Form Panel (Edge-to-Edge) */}
+      <div className="flex flex-col justify-center items-center p-6 sm:p-12 lg:p-16 bg-white">
+        <div className="w-full max-w-md">
           {/* Mobile Logo Header */}
-          <div className="flex lg:hidden items-center justify-center gap-2.5 mb-5">
+          <div className="flex lg:hidden items-center justify-center gap-2.5 mb-6">
             <img
               src="/logo(1).svg"
               alt="Miestate Logo"
@@ -121,18 +124,18 @@ export default function SignUp() {
             </div>
           </div>
 
-          <div className="mb-5 text-center lg:text-left">
-            <h1 className="text-2xl font-bold text-[#102A43]">Create Account</h1>
+          <div className="mb-6 text-center lg:text-left">
+            <h1 className="text-3xl font-bold text-[#102A43]">Create Account</h1>
             <p className="text-sm text-slate-500 mt-1">
               Sign up in seconds to unlock full Miestate access
             </p>
           </div>
 
-          <form onSubmit={handleSubmit} className="flex flex-col gap-3">
+          <form onSubmit={handleSubmit} className="flex flex-col gap-3.5">
             <div>
               <label
                 htmlFor="username"
-                className="block text-xs font-semibold text-slate-600 uppercase tracking-wider mb-1"
+                className="block text-xs font-semibold text-slate-600 uppercase tracking-wider mb-1.5"
               >
                 Username
               </label>
@@ -159,7 +162,7 @@ export default function SignUp() {
                   id="username"
                   required
                   onChange={handleChange}
-                  className="w-full bg-slate-50 border border-slate-200 rounded-xl py-2.5 pl-11 pr-4 text-slate-800 placeholder:text-slate-400 outline-none focus:bg-white focus:border-[#174A8B] focus:ring-2 focus:ring-[#174A8B]/20 transition-all"
+                  className="w-full bg-slate-50 border border-slate-200 rounded-xl py-3 pl-11 pr-4 text-slate-800 placeholder:text-slate-400 outline-none focus:bg-white focus:border-[#174A8B] focus:ring-2 focus:ring-[#174A8B]/20 transition-all"
                 />
               </div>
             </div>
@@ -167,7 +170,7 @@ export default function SignUp() {
             <div>
               <label
                 htmlFor="email"
-                className="block text-xs font-semibold text-slate-600 uppercase tracking-wider mb-1"
+                className="block text-xs font-semibold text-slate-600 uppercase tracking-wider mb-1.5"
               >
                 Email Address
               </label>
@@ -194,7 +197,7 @@ export default function SignUp() {
                   id="email"
                   required
                   onChange={handleChange}
-                  className="w-full bg-slate-50 border border-slate-200 rounded-xl py-2.5 pl-11 pr-4 text-slate-800 placeholder:text-slate-400 outline-none focus:bg-white focus:border-[#174A8B] focus:ring-2 focus:ring-[#174A8B]/20 transition-all"
+                  className="w-full bg-slate-50 border border-slate-200 rounded-xl py-3 pl-11 pr-4 text-slate-800 placeholder:text-slate-400 outline-none focus:bg-white focus:border-[#174A8B] focus:ring-2 focus:ring-[#174A8B]/20 transition-all"
                 />
               </div>
             </div>
@@ -202,7 +205,7 @@ export default function SignUp() {
             <div>
               <label
                 htmlFor="password"
-                className="block text-xs font-semibold text-slate-600 uppercase tracking-wider mb-1"
+                className="block text-xs font-semibold text-slate-600 uppercase tracking-wider mb-1.5"
               >
                 Password
               </label>
@@ -229,7 +232,7 @@ export default function SignUp() {
                   id="password"
                   required
                   onChange={handleChange}
-                  className="w-full bg-slate-50 border border-slate-200 rounded-xl py-2.5 pl-11 pr-14 text-slate-800 placeholder:text-slate-400 outline-none focus:bg-white focus:border-[#174A8B] focus:ring-2 focus:ring-[#174A8B]/20 transition-all"
+                  className="w-full bg-slate-50 border border-slate-200 rounded-xl py-3 pl-11 pr-14 text-slate-800 placeholder:text-slate-400 outline-none focus:bg-white focus:border-[#174A8B] focus:ring-2 focus:ring-[#174A8B]/20 transition-all"
                 />
                 <button
                   type="button"
@@ -243,7 +246,7 @@ export default function SignUp() {
 
             <button
               disabled={loading}
-              className="w-full bg-[#102A43] hover:bg-[#174A8B] text-white py-3 rounded-xl uppercase tracking-wider font-semibold shadow-md hover:shadow-lg transition-all active:scale-[0.98] disabled:opacity-70 mt-1 cursor-pointer"
+              className="w-full bg-[#102A43] hover:bg-[#174A8B] text-white py-3.5 rounded-xl uppercase tracking-wider font-semibold shadow-md hover:shadow-lg transition-all active:scale-[0.98] disabled:opacity-70 mt-1 cursor-pointer"
             >
               {loading ? 'Creating account...' : 'Sign Up'}
             </button>
@@ -259,7 +262,7 @@ export default function SignUp() {
             <OAuth />
           </form>
 
-          <div className="flex items-center justify-center lg:justify-start gap-2 mt-4 text-sm text-slate-600">
+          <div className="flex items-center justify-center lg:justify-start gap-2 mt-5 text-sm text-slate-600">
             <p>Already have an account?</p>
             <Link
               to="/sign-in"
@@ -270,7 +273,7 @@ export default function SignUp() {
           </div>
 
           {error && (
-            <div className="mt-4 p-2.5 rounded-xl bg-red-50 border border-red-200 text-red-700 text-sm text-center font-medium">
+            <div className="mt-4 p-3 rounded-xl bg-red-50 border border-red-200 text-red-700 text-sm text-center font-medium">
               {error}
             </div>
           )}
