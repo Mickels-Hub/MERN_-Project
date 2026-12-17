@@ -57,7 +57,7 @@ export default function Header() {
           <MiestateLogo className="h-7 sm:h-8 w-auto translate-y-0" />
           <div className="flex flex-col items-start text-left">
             <span className="font-bold text-lg sm:text-xl tracking-tight text-white leading-tight">
-              MiEstate
+              Miestate
             </span>
             <span className="text-[10px] sm:text-[11px] text-slate-300 font-normal tracking-wide leading-none mt-0.5">
               Find a place to call home
