@@ -178,28 +178,25 @@ export default function Contact() {
             <div className='grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs sm:text-sm'>
               <a href='https://instagram.com' target='_blank' rel='noreferrer' className='flex items-center gap-3 bg-white p-4 rounded-xl shadow-sm hover:shadow-md transition text-slate-800'>
                 <FaInstagram className='text-pink-600 text-xl shrink-0' />
-                <span className='font-bold truncate'>@Miestate</span>
+                <span className='font-bold truncate'>@Mi_estate</span>
               </a>
 
               <a href='https://t.me' target='_blank' rel='noreferrer' className='flex items-center gap-3 bg-white p-4 rounded-xl shadow-sm hover:shadow-md transition text-slate-800'>
                 <FaTelegram className='text-sky-500 text-xl shrink-0' />
-                <span className='font-bold truncate'>@Miestate</span>
+                <span className='font-bold truncate'>@Mi.estate</span>
               </a>
 
               <a href='https://facebook.com' target='_blank' rel='noreferrer' className='flex items-center gap-3 bg-white p-4 rounded-xl shadow-sm hover:shadow-md transition text-slate-800'>
                 <FaFacebook className='text-blue-600 text-xl shrink-0' />
-                <span className='font-bold truncate'>MiEstate</span>
+                <span className='font-bold truncate'>_Miestate</span>
               </a>
 
               <a href='https://tiktok.com' target='_blank' rel='noreferrer' className='flex items-center gap-3 bg-white p-4 rounded-xl shadow-sm hover:shadow-md transition text-slate-800'>
                 <FaTiktok className='text-slate-900 text-xl shrink-0' />
-                <span className='font-bold truncate'>MiEstate</span>
+                <span className='font-bold truncate'>@MiEstate</span>
               </a>
 
-              <a href='https://x.com' target='_blank' rel='noreferrer' className='flex items-center gap-3 bg-white p-4 rounded-xl shadow-sm hover:shadow-md transition text-slate-800 sm:col-span-2'>
-                <FaTwitter className='text-slate-900 text-xl shrink-0' />
-                <span className='font-bold truncate'>MiEstate</span>
-              </a>
+              
             </div>
           </div>
 
